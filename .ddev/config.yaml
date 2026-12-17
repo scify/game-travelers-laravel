@@ -41,7 +41,7 @@ web_environment:
     - BOOST_COMPOSER_EXECUTABLE_PATH=ddev composer
     - BOOST_NPM_EXECUTABLE_PATH=ddev npm
     - BOOST_VENDOR_BIN_EXECUTABLE_PATH=ddev exec vendor/bin/
-ddev_version_constraint: ">= 1.25.3"
+ddev_version_constraint: ">= 1.25.6"
 hooks:
     post-start:
         - exec: bash .ddev/scripts/sync-node-version.sh

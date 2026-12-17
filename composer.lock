@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d89fb25344ef21c0c88adf41a1dcfb59",
+    "content-hash": "4cf24d3160aa18eeb8a00e6d04855b0d",
     "packages": [
         {
             "name": "brick/math",
@@ -8386,7 +8386,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-09-12T21:39:33+00:00"
+            "time": "2026-09-12T21:39:33+00:00",
+            "published-time": "2026-09-12T21:39:45+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -10355,10 +10356,10 @@
     "platform-dev": {
         "ext-pdo_sqlite": "*",
         "ext-simplexml": "*",
-        "composer": "^2.10"
+        "composer": "^2.11"
     },
     "platform-overrides": {
         "php": "8.4.1"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

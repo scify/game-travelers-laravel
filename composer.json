@@ -31,7 +31,7 @@
     "require-dev": {
         "ext-pdo_sqlite": "*",
         "ext-simplexml": "*",
-        "composer": "^2.10",
+        "composer": "^2.11",
         "driftingly/rector-laravel": "^2.5.0",
         "fakerphp/faker": "^1.24.1",
         "larastan/larastan": "^3.10.0",
@@ -147,6 +147,9 @@
         "policy": {
             "abandoned": {
                 "audit": "fail"
+            },
+            "cooldown": {
+                "period": "7 days"
             }
         },
         "platform-check": true,
