@@ -24,6 +24,7 @@
         "laravel/framework": "^13.46.0",
         "laravel/tinker": "^3.0.2",
         "scify/laravel-cookie-guard": "^5.1.0",
+        "scify/laravel-health-endpoint": "^0.1.0",
         "sentry/sentry-laravel": "^4.27.0",
         "symfony/http-client": "^8.2.2",
         "symfony/mailgun-mailer": "^8.1.6"

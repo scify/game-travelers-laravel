@@ -131,6 +131,30 @@ php artisan sitemap:generate
 The pages it lists are the `pages()` method of `app/Console/Commands/GenerateSitemap.php`, by route name; a new public
 page is added there. `robots.txt` is served by the application and points crawlers to the sitemap.
 
+## Health endpoint
+
+`GET /health` runs the application's dependency checks and returns the result as JSON, for a monitoring service. It
+comes from the package [scify/laravel-health-endpoint](https://github.com/scify/laravel-health-endpoint), whose README
+lists the checks and the options. `/up` stays the unauthenticated liveness probe.
+
+1. Generate a token and set it as `HEALTH_TOKEN` in the installation's `.env`, with `HEALTH_EXPECTED_ENV` set to the
+   environment the installation runs in. An empty token disables the endpoint: every request gets 404.
+
+   ```bash
+   openssl rand -hex 32
+   ```
+
+2. The monitor sends the token in a header, never in the URL:
+
+   ```bash
+   curl -sS -H "X-Health-Token: $HEALTH_TOKEN" https://example.org/health
+   ```
+
+   HTTP 200 means `ok` or `warning`, HTTP 503 means `failed`. Requests without a valid token get 404.
+
+`config/health-endpoint.php` turns the `schedule` check off: the application schedules no tasks, so an installation
+needs no cron entry for `schedule:run`.
+
 ## Front end
 
 Vite builds four script entries and one stylesheet, listed in `vite.config.js`:
