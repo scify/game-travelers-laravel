@@ -21,11 +21,11 @@
         "ext-session": "*",
         "ext-tokenizer": "*",
         "ext-xml": "*",
-        "laravel/framework": "^13.36.0",
+        "laravel/framework": "^13.46.0",
         "laravel/tinker": "^3.0.2",
         "scify/laravel-cookie-guard": "^5.1.0",
         "sentry/sentry-laravel": "^4.27.0",
-        "symfony/http-client": "^8.1.7",
+        "symfony/http-client": "^8.2.2",
         "symfony/mailgun-mailer": "^8.1.6"
     },
     "require-dev": {
@@ -38,7 +38,7 @@
         "laravel/boost": "^2.5.5",
         "laravel/pail": "^1.2.7",
         "laravel/pao": "^1.1.4",
-        "laravel/pint": "^1.30.5",
+        "laravel/pint": "^1.32.3",
         "mockery/mockery": "^1.6.15",
         "nunomaduro/collision": "^8.9.5",
         "phpunit/phpunit": "^13.3.1",
@@ -147,6 +147,14 @@
         "policy": {
             "abandoned": {
                 "audit": "fail"
+            },
+            "advisories": {
+                "ignore-id": {
+                    "GHSA-jxpx-53gf-mvvw": {
+                        "on-audit": false,
+                        "reason": "Not affected: the application ships without laravel/octane, so no CLI application server copies request headers into $_SERVER. Remove with the update to guzzlehttp/guzzle 8.8.1 or later."
+                    }
+                }
             },
             "cooldown": {
                 "period": "7 days"
