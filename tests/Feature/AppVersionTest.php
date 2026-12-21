@@ -26,6 +26,14 @@ class AppVersionTest extends TestCase
     }
 
     #[Test]
+    public function login_footer_shows_the_version_and_the_commit(): void
+    {
+        config()->set('app.commit', 'abc1234');
+
+        $this->get('/login')->assertOk()->assertSee('v' . config('app.version') . ' (abc1234)');
+    }
+
+    #[Test]
     public function landing_footer_shows_only_the_version_without_a_commit(): void
     {
         config()->set('app.commit');

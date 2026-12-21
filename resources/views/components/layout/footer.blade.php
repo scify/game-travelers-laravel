@@ -26,4 +26,6 @@
             </a>
         </div>
     </div>
+    {{-- Centred on phones, as the logos above. --}}
+    @include('components.layout.version', ['class' => 'text-center text-sm-start'])
 </footer>

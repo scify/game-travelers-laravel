@@ -231,7 +231,7 @@ Under DDEV, your agent runs on your machine and PHP runs in the container. `.dde
 
 Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break
 installations without a migration path, the **minor** version for new features and compatible changes, and the
-**patch** version for bug fixes only. The version is defined only in `package.json`; the landing footer shows it, with
+**patch** version for bug fixes only. The version is defined only in `package.json`; the footers show it, with
 the short hash of the deployed commit. Releases are tagged `vX.Y.Z`. All changes are recorded in
 [CHANGELOG.md](CHANGELOG.md).
 
