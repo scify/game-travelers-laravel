@@ -65,3 +65,6 @@ _ide_helper_models.php
 /CLAUDE.md
 /boost.json
 /opencode.json
+
+# Written by a deploy that copies no .git (see config/app.php)
+/REVISION

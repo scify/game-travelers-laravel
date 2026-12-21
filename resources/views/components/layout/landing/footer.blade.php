@@ -110,6 +110,7 @@
             </div>
 
         </div>
+        <p class="small pt-3 mb-0">v{{ config('app.version') }}@if (config('app.commit')) ({{ config('app.commit') }})@endif</p>
 
     </div>
 </footer>
