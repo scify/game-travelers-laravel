@@ -1,0 +1,60 @@
+# Continuous integration for a Laravel repository.
+# The logic lives in scify/.github. Change inputs here, not the steps.
+# Guide:  https://github.com/scify/.github/blob/main/.github/workflows/README.md#laravel-ci
+#
+# Each commented-out input shows its default. Uncomment a line only to change it.
+# The "e.g." comment shows other accepted values.
+# In branch protection, require the check "ci / CI".
+# Database: SQLite needs no input. For MySQL, MariaDB or PostgreSQL, set
+# database-image. See "Environment and database" in the guide.
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+permissions:
+    contents: read
+
+# A newer push to the same branch or pull request cancels the run in progress.
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    ci:
+        uses: scify/.github/.github/workflows/laravel-ci.yml@13d84f2e990ebc04ba1aa1d2766643f4594054aa # v0.4.0
+        # secrets:
+        #   CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}  # needed only with coverage-file
+        with:
+            php-version: '8.4' # e.g. '8.3'
+            # working-directory: .                          # e.g. backend (the folder with composer.json)
+            # composer.json requires ext-pdo_mysql, and composer install checks it.
+            php-extensions: mbstring, dom, fileinfo, intl, pdo_sqlite, sqlite3, gd, zip, bcmath, pdo_mysql
+            # env-file: ''                                  # e.g. .env.testing, .env.ci ('' = .env.testing, else .env.example)
+
+            # Database ('' = no service; SQLite needs none)
+            # database-image: ''                            # e.g. mariadb:11.8, mysql:8.4, postgres:17
+            # database-name: testing                        # e.g. app_test (the service creates it; exported as DB_DATABASE)
+
+            # Frontend
+            # frontend: true                                # false: repository without package.json
+            # build-frontend-for-tests: true                # false: tests do not need the Vite manifest
+            # node-version-file: .nvmrc                     # e.g. package.json
+
+            # Static checks ('' = auto-detect Pint, Rector, PHPStan and npm scripts)
+            # npm run lint fixes files; test:lint checks (Pint, Rector, ESLint, Prettier, Stylelint).
+            lint-command: composer test:lint
+            # types-command: ''                             # e.g. composer analyse
+            analysis-cache-paths: | # cacheDirectory in rector.php
+                /tmp/phpstan
+                /tmp/rector
+
+            # Tests
+            # test-command: php artisan test                # e.g. vendor/bin/pest --parallel --coverage --min=80
+            # coverage: false                               # true: PCOV for a coverage limit, without Codecov
+            # coverage-file: ''                             # e.g. coverage/clover.xml (PCOV + Codecov upload; public repositories only)
+            # browser-tests: false                          # true: run the Playwright job
+            # browser-test-command: vendor/bin/pest --testsuite=Browser
+            # playwright-system-deps: false                 # true: apt-install Chromium's libraries and fonts
