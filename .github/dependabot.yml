@@ -1,8 +1,10 @@
-# Policy: security PRs only. Version updates are off for every ecosystem.
-# Dependencies move by hand when there is a reason: a vulnerability that
-# affects us, or a feature we need. Never for a new version alone.
-# Actions stay SHA-pinned; when a pin must move, verify the SHA against
-# the upstream tag before committing it.
+# Policy: security PRs only for Composer and npm. Version updates are off
+# there. Dependencies move by hand when there is a reason: a vulnerability
+# that affects us, or a feature we need. Never for a new version alone.
+# Exception: GitHub Actions get version updates (one grouped PR, 7-day
+# cooldown), so that the SHA pins of the shared scify/.github workflows
+# follow its releases. Dependabot writes the SHA of the tag it names; check
+# it against the upstream tag before the merge.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -12,9 +14,22 @@ updates:
       day: thursday
       time: '18:00'
       timezone: Europe/Athens
-    open-pull-requests-limit: 0 # no version updates
+    # Version updates move the SHA pins of the shared workflows and actions to
+    # new releases, in one grouped PR. Without them the pins never move.
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
     commit-message:
       prefix: 'chore(ci)'
+    groups:
+      github-actions:
+        applies-to: version-updates
+        patterns:
+          - '*'
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - '*'
 
   - package-ecosystem: composer
     directory: /
