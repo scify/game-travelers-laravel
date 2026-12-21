@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- The landing footer shows the version and the short hash of the deployed commit, for example `v1.1.1 (abc1234)`.
+- The footers of the landing, login and settings pages show the version and the short hash of the deployed commit, for example `v1.1.1 (abc1234)`.
   The version comes only from `package.json` (`config('app.version')`). The hash comes from a `REVISION` file, if a
   deploy writes one, or from `.git` (`config('app.commit')`).
 - `GET /health` endpoint for monitoring. See "Health endpoint" in `README.md`.
