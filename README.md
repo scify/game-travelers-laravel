@@ -227,5 +227,54 @@ After a change in `.ai/guidelines/`, run `php artisan boost:update` to refresh t
 
 Under DDEV, your agent runs on your machine and PHP runs in the container. `.ddev/config.yaml` sets the `BOOST_*_EXECUTABLE_PATH` variables that tell Boost so; a local PHP needs none of them.
 
+## Releasing
+
+Releases follow [Semantic Versioning](https://semver.org/): increase the **major** version for changes that break
+installations without a migration path, the **minor** version for new features and compatible changes, and the
+**patch** version for bug fixes only. The version is defined only in `package.json`; the landing footer shows it, with
+the short hash of the deployed commit. Releases are tagged `vX.Y.Z`. All changes are recorded in
+[CHANGELOG.md](CHANGELOG.md).
+
+To release version `X.Y.Z` from an up-to-date `main` with green CI:
+
+1. Create a branch, for example `git switch -c chore/release-vX.Y.Z`. In `CHANGELOG.md`, rename `## [Unreleased]`
+   to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty `## [Unreleased]` above it, and update the compare links at the end
+   of the file.
+2. Set the version. This updates `package.json` and `package-lock.json`, without a commit or a tag:
+
+   ```bash
+   npm version X.Y.Z --no-git-tag-version
+   ```
+
+3. Commit, push and open a pull request. Merge it when CI passes:
+
+   ```bash
+   git add CHANGELOG.md package.json package-lock.json
+   git commit -m "chore: release vX.Y.Z"
+   git push -u origin chore/release-vX.Y.Z
+   gh pr create --title "chore: release vX.Y.Z" --body "Release vX.Y.Z. See CHANGELOG.md."
+   ```
+
+4. Tag the merge commit on `main` and push the tag:
+
+   ```bash
+   git switch main && git pull --ff-only
+   git tag -a vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+5. Create the GitHub release, with the changelog section as the release notes:
+
+   ```bash
+   awk '/^## \[X.Y.Z\]/{found=1; next} /^## \[/{found=0} found' CHANGELOG.md > release-notes.md
+   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file release-notes.md --verify-tag
+   rm release-notes.md
+   ```
+
+6. Deploy, then run `php artisan optimize:clear` and `php artisan optimize`. The cached configuration holds the
+   version and the commit, so the footer shows the new values only after this step. A deploy that copies the code
+   without `.git` must write the full commit hash to a `REVISION` file in the project root, for example with
+   `git rev-parse HEAD > REVISION`.
+
 ## How to contribute
 - Send us a pull request describing your improvements/fixes/features
