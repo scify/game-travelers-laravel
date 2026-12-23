@@ -33,7 +33,7 @@
         "@fontsource-utils/scss": "0.2.4",
         "@fontsource-variable/manrope": "5.3.0",
         "@popperjs/core": "2.11.8",
-        "axios": "1.20.0",
+        "axios": "1.21.0",
         "bootstrap": "5.3.8",
         "bootstrap-icons": "1.13.1",
         "vue": "3.5.44"
